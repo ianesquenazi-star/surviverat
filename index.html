@@ -191,7 +191,11 @@ dialog button{float:right;font-size:1.8rem;line-height:1;width:36px;height:36px}
 <p class="mobile"><span lang="es">Para jugar, abrí www.surviverat.com en una computadora con teclado y mouse.</span><span lang="en">To play, open www.surviverat.com on a computer with a keyboard and mouse.</span></p>
 <nav aria-label="Jugar o descargar">
 <a class="play" href="jugar.html"><svg width="18" height="21" viewBox="0 0 18 21" aria-hidden="true"><path d="M1 3Q1 0 4 1.4L16 9Q18 10.5 16 12L4 19.6Q1 21 1 18Z"/></svg><span lang="es">Jugar en la web</span><span lang="en">Play in browser</span></a>
-
+<a class="friends" href="amigos.html">
+<svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-1a7 6 0 0 1 14 0v1M16 4a3.5 3.5 0 0 1 0 7m2 3q4 1 4 6"/></svg>
+<span lang="es">Jugar con amigos</span><span lang="en">Play with friends</span>
+<small lang="es">2–4 jugadores</small><small lang="en">2–4 players</small>
+</a>
 <a href="https://github.com/ianesquenazi-star/surviverat/releases/download/v0.8.1/SurviveRat-Windows-x64.zip" aria-label="Descargar para Windows x64, 205 MB">
 <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3.8l9-1.23v8.7H1zm10.5-1.45L23 .8v10.47H11.5zM1 12.7h9v8.7l-9-1.21zm10.5 0H23v10.5l-11.5-1.56z"/></svg>
 <span>Windows<small>x64<span class="size"> · 205 MB</span></small></span>
@@ -207,14 +211,14 @@ dialog button{float:right;font-size:1.8rem;line-height:1;width:36px;height:36px}
 </main>
 <footer>
 <span class="controls"><svg width="21" height="15" viewBox="0 0 26 18" fill="none" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.5"><rect x="1" y="1" width="24" height="16" rx="3"/><path d="M4 5h2m2 0h2m2 0h2m2 0h2m2 0h2M4 9h2m2 0h2m2 0h2m2 0h2m2 0h2M8 13h10"/></svg><span lang="es">Para computadora con teclado y mouse</span><span lang="en">For computers with a keyboard and mouse</span></span>
-<span class="version"><span lang="es">Alfa 0.8 · Un jugador</span><span lang="en">Alpha 0.8 · Single player</span></span>
+<span class="version"><span lang="es">Alfa 0.8 · Individual y multijugador</span><span lang="en">Alpha 0.8 · Solo &amp; multiplayer</span></span>
 </footer>
 <dialog aria-labelledby="help-title">
 <form method="dialog"><button aria-label="Cerrar">×</button></form>
 <h2 id="help-title"><span lang="es">Cómo jugar</span><span lang="en">How to play</span></h2>
 <div lang="es">
 <p>En una computadora con WebGL 2, elegí <strong>Jugar en la web</strong> y después <strong>Primera salida</strong>. La primera carga puede tardar un poco.</p>
-
+<p>Para una ronda de 2 a 4 personas, elegí <strong>Jugar con amigos</strong>. Poné tu apodo, creá una sala y compartí el enlace por privado. Cuando estén todos, pulsá <strong>Empezar ronda</strong>. Las salas son temporales y funcionan en la web.</p>
 <p>Movete con <strong>WASD</strong> y mirá con el mouse. Usá <strong>Espacio</strong> para saltar, <strong>E</strong> para interactuar, <strong>Q</strong> para seguir olores y <strong>P</strong> para pausar.</p>
 <p>Para cambiar de equipo, exportá tu partida de supervivencia desde <strong>Mi partida</strong> e importala en el otro equipo.</p>
 <p><strong>Descargas de prueba.</strong> Descomprimí el ZIP completo y abrí SurviveRat. Windows x64 no tiene firma de editor. La app para Mac requiere Apple Silicon y macOS 13 o posterior. Tiene firma local y está sin notarizar.</p>
@@ -222,7 +226,7 @@ dialog button{float:right;font-size:1.8rem;line-height:1;width:36px;height:36px}
 </div>
 <div lang="en">
 <p>On a computer with WebGL 2, select <strong>Play in browser</strong>, then <strong>First outing</strong>. The first load may take a moment.</p>
-
+<p>For 2–4 players, choose <strong>Play with friends</strong>. Enter a nickname, create a room and share the link privately. Once everyone joins, select <strong>Start round</strong>. Rooms are temporary and available in the browser.</p>
 <p>Move with <strong>WASD</strong> and look around with your mouse. Press <strong>Space</strong> to jump, <strong>E</strong> to interact, <strong>Q</strong> to follow scents and <strong>P</strong> to pause.</p>
 <p>To switch devices, choose <strong>Export or import save</strong> from the main menu. Download your survival save and import it on your other device.</p>
 <p><strong>Alpha downloads.</strong> Extract the entire ZIP and open SurviveRat. The Windows x64 app is unsigned. The Mac app requires Apple Silicon and macOS 13 or later. It is locally signed and has not been notarized.</p>
@@ -244,7 +248,7 @@ srLang.bind(code => {
   label('a[href*="Mac-"]', en ? 'Download for Mac with Apple Silicon, 165 MB' : 'Descargar para Mac con Apple Silicon, 165 MB')
   label('dialog button', en ? 'Close' : 'Cerrar')
   document.querySelector('.play').href = 'jugar.html?lang='+code
-
+  document.querySelector('.friends').href = 'amigos.html?lang='+code
 })
 </script>
 </body>
