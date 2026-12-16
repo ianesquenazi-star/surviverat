@@ -1,1 +1,122 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Survival Rat</title><style>body{margin:0;display:grid;min-height:100svh;place-content:center;text-align:center;background:#171117;color:#ffdaa5;font:18px system-ui}h1{font:italic 12vw Georgia;margin:0}</style><h1>Survival Rat</h1><p>Preparando la ciudad…</p></html>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Survival Rat · Jugá gratis en tu navegador</title>
+<meta name="description" content="Sos una rata en Manhattan. Conseguí comida para tus crías y mantené a tu familia a salvo. Jugá gratis en tu navegador o descargá el juego para Windows y Mac.">
+<meta name="theme-color" content="#100e12">
+<link rel="canonical" href="https://surviverat.com/">
+<meta property="og:url" content="https://surviverat.com/">
+<meta property="og:title" content="Survival Rat">
+<meta property="og:description" content="Una familia de ratas bajo la calle 34. ¿Podés traerles la cena y volver con vida?">
+<meta property="og:image" content="https://surviverat.com/inicio.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="preload" as="image" href="inicio.jpg">
+<link rel="preload" as="font" type="font/woff2" href="serif.woff2" crossorigin>
+<style>
+@font-face{font-family:Bodoni;src:url(serif.woff2);font-display:swap}
+@font-face{font-family:Manrope;src:url(sans.woff2);font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}
+:root{background:#100e12;color:#fff5df;font:16px/1.5 Manrope,system-ui,sans-serif;--gold:#ffd28d;--dim:#d1c4b9;--line:#f7cc903d}
+body{isolation:isolate;margin:0;position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(24px,5vh,60px) 6.7vw;gap:2.4rem}
+body:before,body:after{content:"";position:absolute;inset:0;z-index:-1}
+body:before{background:url(inicio.jpg) 53% 50%/cover no-repeat}
+body:after{background:linear-gradient(90deg,#0c0a0ff7 0%,#100b0ec7 26%,#1b0c1022 57%,transparent 75%),linear-gradient(#100a0d4d,transparent 30%,transparent 59%,#0d0a0dcd)}
+header,footer,.location,.help,a,.controls{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:1rem}
+.location,.version{font-size:.7rem;letter-spacing:.21em;text-transform:uppercase;font-weight:800}
+.location{gap:1rem;color:var(--gold)}
+.location svg{width:55px;height:32px}
+.location i{height:3px;width:3px;border-radius:100%;background:currentColor}
+svg{display:block;flex:none;fill:currentColor}
+a,button{color:inherit;cursor:pointer;font-family:inherit}
+button{background:transparent;padding:0;border:0;font-size:inherit}
+.help{gap:.6rem;font-size:.9rem;font-weight:700;text-shadow:0 1px 4px #000}
+button:hover{color:var(--gold)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+main{align-self:center}
+h1,h2,p{margin:0}
+h1{font:normal clamp(72px,8.4vw,154px)/1.08 Bodoni,Georgia,serif;letter-spacing:-.065em;margin-left:-.04em;text-shadow:0 .04em .25em #170b09aa}
+h1 em{margin-left:.04em;color:var(--gold);letter-spacing:-.06em}
+.intro{font-size:clamp(17px,1.36vw,23px);max-width:24em;line-height:1.58;margin:1.1em 0 1.7em;color:#ffeedf;text-wrap:balance}
+nav{max-width:26.5rem;display:grid;grid-template-columns:1fr 1fr;gap:.78rem}
+nav a{gap:.95rem;justify-content:center;font-weight:800;line-height:1.25;background:#171215aa;backdrop-filter:blur(10px);border:1px solid #ffe0b575;border-radius:10px;text-decoration:none;min-height:4.2rem;transition:background .18s,transform .18s}
+nav a:hover{background:#49312aea;transform:translateY(-2px);border-color:var(--gold)}
+nav a small{display:block;margin-top:.28rem;font-size:.73rem;color:var(--dim);font-weight:600}
+nav .play{grid-column:1/-1;background:var(--gold);border:none;color:#211411;font-size:1.17rem;box-shadow:0 5px 25px #150c08aa}
+nav .play:hover{background:#ffe4b5}
+.note{margin:1.2rem 0 0;color:var(--dim);font-size:.84rem}
+.mobile{display:none}
+footer{font-size:.83rem;color:var(--dim)}
+.controls{gap:.63rem}
+.version{color:var(--gold);letter-spacing:.16em}
+dialog{max-width:min(90vw,31rem);color:inherit;background:#1e171a;border:1px solid var(--line);padding:2rem;border-radius:16px;box-shadow:0 15px 75px #0008}
+dialog::backdrop{background:#08050ac9;backdrop-filter:blur(6px)}
+dialog h2{color:var(--gold);font:normal 2.3rem/1.15 Bodoni,Georgia,serif;letter-spacing:-.04em}
+dialog p{font-size:.94rem;margin-top:1.1rem;color:#efdfd3}
+dialog strong{color:var(--gold)}
+dialog a{color:var(--gold);text-underline-offset:4px;display:inline}
+dialog button{float:right;font-size:1.8rem;line-height:1;width:36px;height:36px}
+@media(max-width:950px) and (min-width:721px){body{padding-inline:5vw}body:before{background-position:46% 50%}nav{max-width:23rem}.intro{max-width:21em}}
+@media(max-width:720px),(max-aspect-ratio:4/5){
+ body{gap:1rem;padding:1.5rem 6vw;grid-template-rows:auto 1fr auto}
+ body:before{height:clamp(290px,52svh,580px);background-position:75% center}
+ body:after{height:clamp(290px,52svh,580px);background:linear-gradient(#0a060bb3,transparent 36%,transparent 58%,#100e12 99%)}
+ .location,.version{font-size:.62rem;gap:.5rem;letter-spacing:.13em}
+ .location svg{width:39px}.help{font-size:.82rem}.help svg,.controls svg{display:none}
+ main{padding-top:clamp(153px,32svh,370px);width:min(100%,27rem);justify-self:center;align-self:start}
+ h1{font-size:min(15vw,76px)}
+ .intro{margin:.8em 0 1.3em;font-size:1rem}
+ nav{gap:.65rem}nav a{min-height:3.8rem;font-size:.94rem;gap:.6rem}nav a small{font-size:.68rem}nav a svg{width:19px}
+ .note{font-size:.81rem;margin-top:.95rem}footer{font-size:.75rem;flex-wrap:wrap}
+ dialog{padding:1.35rem}nav .size{display:none}nav a:not(.play){justify-content:space-between;padding-inline:clamp(7px,3vw,18px)}
+}
+@media(pointer:coarse) and (hover:none){.mobile{display:block;color:var(--gold);font-size:.88rem;margin-bottom:1rem}.controls{display:none}footer{justify-content:flex-end}}
+@media(max-width:360px){.location svg{display:none}nav a{gap:.4rem}nav a small{font-size:.63rem}nav a svg:last-child{width:12px}}
+@media(prefers-reduced-motion:reduce){nav a{transition:none}nav a:hover{transform:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="location">
+<svg viewBox="0 0 80 42" aria-hidden="true"><path d="M23 29C-4 45-6 14 14 19" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path fill-rule="evenodd" d="M17 28C14 6 39 3 52 16C49 6 62 5 62 16C67 16 72 22 79 26Q78 30 62 30L56 32L61 35H47L43 32H36L38 35H19L24 32Z M68 22a1.8 1.8 0 1 0-3.6 0 1.8 1.8 0 1 0 3.6 0"/></svg>
+Nueva York <i></i> Calle 34
+</div>
+<button class="help" aria-haspopup="dialog" onclick="document.querySelector('dialog').showModal()"><svg width="19" height="19" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 2.83Q12 12.5 12 14m0 3v.1"/></svg>Cómo jugar</button>
+</header>
+<main>
+<h1>Survival <em>Rat</em></h1>
+<p class="intro">Sos una rata en Manhattan. Salí a buscar pizza, esquivá a los gatos y volvé con la cena para tus crías.</p>
+<p class="mobile">Para jugar, abrí surviverat.com en una computadora con teclado y mouse.</p>
+<nav aria-label="Jugar o descargar">
+<a class="play" href="jugar.html"><svg width="18" height="21" viewBox="0 0 18 21" aria-hidden="true"><path d="M1 3Q1 0 4 1.4L16 9Q18 10.5 16 12L4 19.6Q1 21 1 18Z"/></svg>Jugar en la web</a>
+<a href="https://github.com/ianesquenazi-star/surviverat/releases/download/v0.8.0/Survival-Rat-Windows-x64.zip" aria-label="Descargar para Windows x64, 203 MB">
+<svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3.8l9-1.23v8.7H1zm10.5-1.45L23 .8v10.47H11.5zM1 12.7h9v8.7l-9-1.21zm10.5 0H23v10.5l-11.5-1.56z"/></svg>
+<span>Windows<small>x64<span class="size"> · 203 MB</span></small></span>
+<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path id="download" d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>
+<a href="https://github.com/ianesquenazi-star/surviverat/releases/download/v0.8.0/Survival-Rat-Mac-Apple-Silicon.zip" aria-label="Descargar para Mac con Apple Silicon, 163 MB">
+<svg width="24" height="26" viewBox="0 0 24 26" aria-hidden="true"><path d="M17.1.7c.3 2.7-1.9 5.6-4.8 5.7-.2-2.6 2.2-5.3 4.8-5.7M21 9a5.4 5.4 0 0 0 .9 9.3c-.7 2.6-3.3 6.5-5.4 6.5-1.6 0-2.4-1-4.4-1-1.9 0-2.8 1-4.2 1C5.3 24.8 2 18.6 2 14.1 2 9.9 4.5 7 7.9 7c1.8 0 3.1 1.1 4.2 1.1s2.9-1.3 4.8-1.2c1.6 0 3.1.7 4.1 2.1"/></svg>
+<span>Mac<small>Apple Silicon<span class="size"> · 163 MB</span></small></span>
+<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#download"/></svg>
+</a>
+</nav>
+<p class="note">Gratis · Sin cuenta · Tu partida se guarda en este equipo.</p>
+</main>
+<footer>
+<span class="controls"><svg width="21" height="15" viewBox="0 0 26 18" fill="none" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.5"><rect x="1" y="1" width="24" height="16" rx="3"/><path d="M4 5h2m2 0h2m2 0h2m2 0h2m2 0h2M4 9h2m2 0h2m2 0h2m2 0h2m2 0h2M8 13h10"/></svg>Para computadora con teclado y mouse</span>
+<span class="version">Alfa 0.8 · Un jugador</span>
+</footer>
+<dialog aria-labelledby="help-title">
+<form method="dialog"><button aria-label="Cerrar">×</button></form>
+<h2 id="help-title">Cómo jugar</h2>
+<p>En una computadora con WebGL 2, elegí <strong>Jugar en la web</strong> y después <strong>Primera salida</strong>. La primera carga puede tardar un poco.</p>
+<p>Movete con <strong>WASD</strong> y mirá con el mouse. Usá <strong>Espacio</strong> para saltar, <strong>E</strong> para interactuar, <strong>Q</strong> para seguir olores y <strong>P</strong> para pausar.</p>
+<p>Para cambiar de equipo, exportá tu partida de supervivencia desde <strong>Mi partida</strong> e importala en el otro equipo.</p>
+<p><strong>Descargas de prueba.</strong> Descomprimí el ZIP completo y abrí Survival Rat. Windows x64 no tiene firma de editor. La app para Mac requiere Apple Silicon y macOS 13 o posterior. Tiene firma local y está sin notarizar.</p>
+<p>Si el sistema bloquea la app o tenés una Mac Intel, podés <a href="https://github.com/ianesquenazi-star/surviverat/releases/download/v0.8.0/Survival-Rat-HTML.zip">descargar el HTML sin conexión (43 MB)</a>. Descomprimilo y abrilo en el navegador.</p>
+</dialog>
+</body>
+</html>
