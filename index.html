@@ -5,19 +5,112 @@
 <script>if(location.protocol==='http:'&&['surviverat.com','www.surviverat.com'].includes(location.hostname))location.replace('https://www.surviverat.com'+location.pathname+location.search+location.hash)</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Survival Rat · Jugá gratis en tu navegador</title>
+<title>SurviveRat · Jugá gratis en tu navegador</title>
 <meta name="description" content="Sos una rata en Manhattan. Conseguí comida para tus crías y mantené a tu familia a salvo. Jugá gratis en tu navegador o descargá el juego para Windows y Mac.">
 <meta name="theme-color" content="#100e12">
 <link rel="canonical" href="https://www.surviverat.com/">
 <meta property="og:url" content="https://www.surviverat.com/">
-<meta property="og:title" content="Survival Rat">
+<meta property="og:title" content="SurviveRat">
 <meta property="og:description" content="Una familia de ratas bajo la calle 34. ¿Podés traerles la cena y volver con vida?">
 <meta property="og:image" content="https://www.surviverat.com/inicio.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="preload" as="image" href="inicio.jpg">
 <link rel="preload" as="font" type="font/woff2" href="serif.woff2" crossorigin>
+<script>
+// Run before the game or the landing page. Read an explicit choice separately
+// from saved graphics settings (older versions saved the default as a choice).
+;(() => {
+  const valid = s => s === 'en' || s === 'es'
+  const choiceKey = 'surviverat.language', visitKey = 'surviverat.visit'
+  const isWeb = location.protocol === 'https:' || location.protocol === 'http:'
+  function read(store, key) {
+    try { return window[store].getItem(key) } catch { return null }
+  }
+  function write(store, key, value) {
+    try { window[store].setItem(key, value) } catch {}
+  }
+  function localLanguage() {
+    const countries = 'AR BO CL CO CR CU DO EC ES GQ GT HN MX NI PA PE PR PY SV UY VE'.split(' ')
+    const zones = 'Madrid Ceuta Canary Malabo Argentina Buenos_Aires Catamarca Cordoba Jujuy Mendoza Rosario Santiago Punta_Arenas Coyhaique Easter Lima La_Paz Bogota Caracas Guayaquil Galapagos Montevideo Asuncion Costa_Rica Havana Santo_Domingo Puerto_Rico Guatemala Tegucigalpa Mexico_City Cancun Monterrey Mazatlan Merida Chihuahua Ojinaga Ciudad_Juarez Hermosillo Tijuana Bahia_Banderas Matamoros Ensenada Santa_Isabel Pacific_Nuevo Managua Panama El_Salvador'.split(' ')
+    try {
+      const zone = Intl.DateTimeFormat().resolvedOptions().timeZone
+      if (zone && zones.includes(zone.split('/')[1])) return 'es'
+      if (/^(America|Europe|Pacific|Asia|Australia|Africa|Atlantic|Indian)\//.test(zone)) return 'en'
+    } catch {}
+    try {
+      const region = new Intl.Locale(navigator.language).region
+      if (region) return countries.includes(region) ? 'es' : 'en'
+    } catch {}
+    return /^es\b/i.test(navigator.language) ? 'es' : 'en'
+  }
+  const requested = new URLSearchParams(location.search).get('lang')
+  let chosen = valid(requested) ? requested : read('localStorage', choiceKey)
+  if (!valid(chosen)) chosen = null
+  const [stamp, last] = (read('sessionStorage', visitKey) || '').split('/')
+  const recent = valid(last) && Date.now() - Number(stamp) < 5 * 60000
+  const api = window.srLang = {
+    code: chosen || (recent ? last : localLanguage()),
+    get english() { return this.code === 'en' },
+    select(code) {
+      if (!valid(code)) return
+      chosen = code
+      write('localStorage', choiceKey, code)
+      if (valid(requested) && isWeb) {
+        const url = new URL(location.href)
+        url.searchParams.delete('lang')
+        history.replaceState(null, '', url)
+      }
+      apply(code)
+    },
+    table(values, english) {
+      const initial = Object.keys(english).map(key => [key, values[key]])
+      this.bind(code => {
+        for (const [key, original] of initial) values[key] = code === 'en' ? english[key] : original
+      })
+      return values
+    },
+    bind(fn) { listeners.add(fn); fn(this.code) }
+  }
+  const listeners = new Set()
+  function apply(code) {
+    api.code = document.documentElement.lang = code
+    for (const fn of listeners) fn(code)
+  }
+  apply(api.code)
+  async function resolve() {
+    if (chosen || recent || !isWeb || navigator.onLine === false) return
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), 2000)
+    try {
+      const response = await fetch('https://surviverat-locale.vercel.app/language', {
+        signal: controller.signal, credentials:'omit', referrerPolicy:'no-referrer', cache:'no-store'
+      })
+      if (!response.ok) return
+      const code = (await response.text()).trim()
+      if (!valid(code) || chosen) return
+      write('sessionStorage', visitKey, Date.now()+'/'+code)
+      apply(code)
+    } catch {} finally { clearTimeout(timer) }
+  }
+  api.ready = resolve()
+  // Reload the preference when the browser restores the home page from memory.
+  addEventListener('pageshow', e => {
+    if (e.persisted && document.querySelector('.play')) {
+      const code = read('localStorage', choiceKey)
+      if (valid(code)) { chosen = code; apply(code) }
+    }
+  })
+})()
+
+</script>
 <style>
+html[lang="es"] [lang="en"],html[lang="en"] [lang="es"]{display:none!important}
+.utilities{display:flex;align-items:center;gap:clamp(.8rem,2vw,1.65rem)}
+.language{font-size:.8rem;font-weight:800;letter-spacing:.03em;border:1px solid #ffe0b573;border-radius:7px;padding:.45rem .75rem;color:var(--gold);background:#130e0da6}
+@media(max-width:560px){.location svg{display:none!important}.location{letter-spacing:.06em!important;font-size:.6rem!important}.utilities{gap:.7rem}.language{padding:.4rem .55rem}.help{font-size:.77rem!important}}
+@media(max-width:375px){header{flex-wrap:wrap}.location i,.location .street{display:none}.utilities{gap:.45rem}}
+
 @font-face{font-family:Bodoni;src:url(serif.woff2);font-display:swap}
 @font-face{font-family:Manrope;src:url(sans.woff2);font-weight:200 800;font-display:swap}
 *{box-sizing:border-box}
@@ -49,6 +142,10 @@ nav a:hover{background:#49312aea;transform:translateY(-2px);border-color:var(--g
 nav a small{display:block;margin-top:.28rem;font-size:.73rem;color:var(--dim);font-weight:600}
 nav .play{grid-column:1/-1;background:var(--gold);border:none;color:#211411;font-size:1.17rem;box-shadow:0 5px 25px #150c08aa}
 nav .play:hover{background:#ffe4b5}
+nav .friends{grid-column:1/-1;min-height:3.65rem;background:#241c1be6;border-color:#f9c77fba;color:#ffe2b2}
+nav .friends small{display:inline;margin:0 0 0 auto;border-left:1px solid #ffe2b250;padding-left:1rem}
+nav a.friends{padding:0 1.25rem;justify-content:flex-start}
+@media(max-width:470px){nav a.friends{padding:0 .8rem}nav .friends small{padding-left:.6rem}nav a.friends svg{display:none}}
 .note{margin:1.2rem 0 0;color:var(--dim);font-size:.84rem}
 .mobile{display:none}
 footer{font-size:.83rem;color:var(--dim)}
@@ -84,41 +181,71 @@ dialog button{float:right;font-size:1.8rem;line-height:1;width:36px;height:36px}
 <header>
 <div class="location">
 <svg viewBox="0 0 80 42" aria-hidden="true"><path d="M23 29C-4 45-6 14 14 19" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path fill-rule="evenodd" d="M17 28C14 6 39 3 52 16C49 6 62 5 62 16C67 16 72 22 79 26Q78 30 62 30L56 32L61 35H47L43 32H36L38 35H19L24 32Z M68 22a1.8 1.8 0 1 0-3.6 0 1.8 1.8 0 1 0 3.6 0"/></svg>
-Nueva York <i></i> Calle 34
+<span lang="es">Nueva York</span><span lang="en">New York</span><i></i><span class="street" lang="es">Calle 34</span><span class="street" lang="en">34th Street</span>
 </div>
-<button class="help" aria-haspopup="dialog" onclick="document.querySelector('dialog').showModal()"><svg width="19" height="19" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 2.83Q12 12.5 12 14m0 3v.1"/></svg>Cómo jugar</button>
+<div class="utilities"><button class="help" aria-haspopup="dialog" onclick="document.querySelector('dialog').showModal()"><svg width="19" height="19" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 2.83Q12 12.5 12 14m0 3v.1"/></svg><span lang="es">Cómo jugar</span><span lang="en">How to play</span></button><button class="language" type="button"><span lang="es">EN</span><span lang="en">ES</span></button></div>
 </header>
 <main>
-<h1>Survival <em>Rat</em></h1>
-<p class="intro">Sos una rata en Manhattan. Salí a buscar pizza, esquivá a los gatos y volvé con la cena para tus crías.</p>
-<p class="mobile">Para jugar, abrí www.surviverat.com en una computadora con teclado y mouse.</p>
+<h1>Survive<em>Rat</em></h1>
+<p class="intro"><span lang="es">Sos una rata en Manhattan. Salí a buscar pizza, esquivá a los gatos y volvé con la cena para tus crías.</span><span lang="en">You’re a rat in Manhattan. Hunt for pizza, dodge the cats and bring dinner home to your pups.</span></p>
+<p class="mobile"><span lang="es">Para jugar, abrí www.surviverat.com en una computadora con teclado y mouse.</span><span lang="en">To play, open www.surviverat.com on a computer with a keyboard and mouse.</span></p>
 <nav aria-label="Jugar o descargar">
-<a class="play" href="jugar.html"><svg width="18" height="21" viewBox="0 0 18 21" aria-hidden="true"><path d="M1 3Q1 0 4 1.4L16 9Q18 10.5 16 12L4 19.6Q1 21 1 18Z"/></svg>Jugar en la web</a>
-<a href="https://github.com/ianesquenazi-star/surviverat/releases/download/v0.8.0/Survival-Rat-Windows-x64.zip" aria-label="Descargar para Windows x64, 203 MB">
+<a class="play" href="jugar.html"><svg width="18" height="21" viewBox="0 0 18 21" aria-hidden="true"><path d="M1 3Q1 0 4 1.4L16 9Q18 10.5 16 12L4 19.6Q1 21 1 18Z"/></svg><span lang="es">Jugar en la web</span><span lang="en">Play in browser</span></a>
+
+<a href="https://github.com/ianesquenazi-star/surviverat/releases/download/v0.8.1/SurviveRat-Windows-x64.zip" aria-label="Descargar para Windows x64, 205 MB">
 <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3.8l9-1.23v8.7H1zm10.5-1.45L23 .8v10.47H11.5zM1 12.7h9v8.7l-9-1.21zm10.5 0H23v10.5l-11.5-1.56z"/></svg>
-<span>Windows<small>x64<span class="size"> · 203 MB</span></small></span>
+<span>Windows<small>x64<span class="size"> · 205 MB</span></small></span>
 <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path id="download" d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </a>
-<a href="https://github.com/ianesquenazi-star/surviverat/releases/download/v0.8.0/Survival-Rat-Mac-Apple-Silicon.zip" aria-label="Descargar para Mac con Apple Silicon, 163 MB">
+<a href="https://github.com/ianesquenazi-star/surviverat/releases/download/v0.8.1/SurviveRat-Mac-Apple-Silicon.zip" aria-label="Descargar para Mac con Apple Silicon, 165 MB">
 <svg width="24" height="26" viewBox="0 0 24 26" aria-hidden="true"><path d="M17.1.7c.3 2.7-1.9 5.6-4.8 5.7-.2-2.6 2.2-5.3 4.8-5.7M21 9a5.4 5.4 0 0 0 .9 9.3c-.7 2.6-3.3 6.5-5.4 6.5-1.6 0-2.4-1-4.4-1-1.9 0-2.8 1-4.2 1C5.3 24.8 2 18.6 2 14.1 2 9.9 4.5 7 7.9 7c1.8 0 3.1 1.1 4.2 1.1s2.9-1.3 4.8-1.2c1.6 0 3.1.7 4.1 2.1"/></svg>
-<span>Mac<small>Apple Silicon<span class="size"> · 163 MB</span></small></span>
+<span>Mac<small>Apple Silicon<span class="size"> · 165 MB</span></small></span>
 <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#download"/></svg>
 </a>
 </nav>
-<p class="note">Gratis · Sin cuenta · Tu partida se guarda en este equipo.</p>
+<p class="note"><span lang="es">Gratis · Sin cuenta · Tu partida se guarda en este equipo.</span><span lang="en">Free · No account needed · Your game is saved on this device.</span></p>
 </main>
 <footer>
-<span class="controls"><svg width="21" height="15" viewBox="0 0 26 18" fill="none" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.5"><rect x="1" y="1" width="24" height="16" rx="3"/><path d="M4 5h2m2 0h2m2 0h2m2 0h2m2 0h2M4 9h2m2 0h2m2 0h2m2 0h2m2 0h2M8 13h10"/></svg>Para computadora con teclado y mouse</span>
-<span class="version">Alfa 0.8 · Un jugador</span>
+<span class="controls"><svg width="21" height="15" viewBox="0 0 26 18" fill="none" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.5"><rect x="1" y="1" width="24" height="16" rx="3"/><path d="M4 5h2m2 0h2m2 0h2m2 0h2m2 0h2M4 9h2m2 0h2m2 0h2m2 0h2m2 0h2M8 13h10"/></svg><span lang="es">Para computadora con teclado y mouse</span><span lang="en">For computers with a keyboard and mouse</span></span>
+<span class="version"><span lang="es">Alfa 0.8 · Un jugador</span><span lang="en">Alpha 0.8 · Single player</span></span>
 </footer>
 <dialog aria-labelledby="help-title">
 <form method="dialog"><button aria-label="Cerrar">×</button></form>
-<h2 id="help-title">Cómo jugar</h2>
+<h2 id="help-title"><span lang="es">Cómo jugar</span><span lang="en">How to play</span></h2>
+<div lang="es">
 <p>En una computadora con WebGL 2, elegí <strong>Jugar en la web</strong> y después <strong>Primera salida</strong>. La primera carga puede tardar un poco.</p>
+
 <p>Movete con <strong>WASD</strong> y mirá con el mouse. Usá <strong>Espacio</strong> para saltar, <strong>E</strong> para interactuar, <strong>Q</strong> para seguir olores y <strong>P</strong> para pausar.</p>
 <p>Para cambiar de equipo, exportá tu partida de supervivencia desde <strong>Mi partida</strong> e importala en el otro equipo.</p>
-<p><strong>Descargas de prueba.</strong> Descomprimí el ZIP completo y abrí Survival Rat. Windows x64 no tiene firma de editor. La app para Mac requiere Apple Silicon y macOS 13 o posterior. Tiene firma local y está sin notarizar.</p>
-<p>Si el sistema bloquea la app o tenés una Mac Intel, podés <a href="https://github.com/ianesquenazi-star/surviverat/releases/download/v0.8.0/Survival-Rat-HTML.zip">descargar el HTML sin conexión (43 MB)</a>. Descomprimilo y abrilo en el navegador.</p>
+<p><strong>Descargas de prueba.</strong> Descomprimí el ZIP completo y abrí SurviveRat. Windows x64 no tiene firma de editor. La app para Mac requiere Apple Silicon y macOS 13 o posterior. Tiene firma local y está sin notarizar.</p>
+<p>Si el sistema bloquea la app o tenés una Mac Intel, podés <a href="https://github.com/ianesquenazi-star/surviverat/releases/download/v0.8.1/SurviveRat-HTML.zip">descargar el HTML sin conexión (45 MB)</a>. Descomprimilo y abrilo en el navegador.</p>
+</div>
+<div lang="en">
+<p>On a computer with WebGL 2, select <strong>Play in browser</strong>, then <strong>First outing</strong>. The first load may take a moment.</p>
+
+<p>Move with <strong>WASD</strong> and look around with your mouse. Press <strong>Space</strong> to jump, <strong>E</strong> to interact, <strong>Q</strong> to follow scents and <strong>P</strong> to pause.</p>
+<p>To switch devices, choose <strong>Export or import save</strong> from the main menu. Download your survival save and import it on your other device.</p>
+<p><strong>Alpha downloads.</strong> Extract the entire ZIP and open SurviveRat. The Windows x64 app is unsigned. The Mac app requires Apple Silicon and macOS 13 or later. It is locally signed and has not been notarized.</p>
+<p>If your computer blocks the app or you have an Intel Mac, <a href="https://github.com/ianesquenazi-star/surviverat/releases/download/v0.8.1/SurviveRat-HTML.zip">download the offline HTML version (45 MB)</a>. Extract the ZIP and open the file in your browser.</p>
+</div>
 </dialog>
+<script>
+const toggle = document.querySelector('.language')
+toggle.onclick = () => srLang.select(srLang.english ? 'es' : 'en')
+srLang.bind(code => {
+  const en = code === 'en'
+  document.title = 'SurviveRat · ' + (en ? 'Play free in your browser' : 'Jugá gratis en tu navegador')
+  document.querySelector('meta[name="description"]').content = document.querySelector('.intro [lang="'+code+'"]').textContent
+  document.querySelector('meta[property="og:description"]').content = document.querySelector('.intro [lang="'+code+'"]').textContent
+  const label = (element, value) => document.querySelector(element).setAttribute('aria-label', value)
+  label('.language', en ? 'Cambiar a español' : 'Switch to English')
+  label('nav', en ? 'Play or download' : 'Jugar o descargar')
+  label('a[href*="Windows"]', en ? 'Download for Windows x64, 205 MB' : 'Descargar para Windows x64, 205 MB')
+  label('a[href*="Mac-"]', en ? 'Download for Mac with Apple Silicon, 165 MB' : 'Descargar para Mac con Apple Silicon, 165 MB')
+  label('dialog button', en ? 'Close' : 'Cerrar')
+  document.querySelector('.play').href = 'jugar.html?lang='+code
+
+})
+</script>
 </body>
 </html>

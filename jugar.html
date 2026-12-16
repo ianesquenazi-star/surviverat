@@ -4,9 +4,96 @@
 <meta charset="utf-8">
 <script>if(location.protocol==='http:'&&['surviverat.com','www.surviverat.com'].includes(location.hostname))location.replace('https://www.surviverat.com'+location.pathname+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Survival Rat</title>
+<title>SurviveRat</title>
+<script>
+// Run before the game or the landing page. Read an explicit choice separately
+// from saved graphics settings (older versions saved the default as a choice).
+;(() => {
+  const valid = s => s === 'en' || s === 'es'
+  const choiceKey = 'surviverat.language', visitKey = 'surviverat.visit'
+  const isWeb = location.protocol === 'https:' || location.protocol === 'http:'
+  function read(store, key) {
+    try { return window[store].getItem(key) } catch { return null }
+  }
+  function write(store, key, value) {
+    try { window[store].setItem(key, value) } catch {}
+  }
+  function localLanguage() {
+    const countries = 'AR BO CL CO CR CU DO EC ES GQ GT HN MX NI PA PE PR PY SV UY VE'.split(' ')
+    const zones = 'Madrid Ceuta Canary Malabo Argentina Buenos_Aires Catamarca Cordoba Jujuy Mendoza Rosario Santiago Punta_Arenas Coyhaique Easter Lima La_Paz Bogota Caracas Guayaquil Galapagos Montevideo Asuncion Costa_Rica Havana Santo_Domingo Puerto_Rico Guatemala Tegucigalpa Mexico_City Cancun Monterrey Mazatlan Merida Chihuahua Ojinaga Ciudad_Juarez Hermosillo Tijuana Bahia_Banderas Matamoros Ensenada Santa_Isabel Pacific_Nuevo Managua Panama El_Salvador'.split(' ')
+    try {
+      const zone = Intl.DateTimeFormat().resolvedOptions().timeZone
+      if (zone && zones.includes(zone.split('/')[1])) return 'es'
+      if (/^(America|Europe|Pacific|Asia|Australia|Africa|Atlantic|Indian)\//.test(zone)) return 'en'
+    } catch {}
+    try {
+      const region = new Intl.Locale(navigator.language).region
+      if (region) return countries.includes(region) ? 'es' : 'en'
+    } catch {}
+    return /^es\b/i.test(navigator.language) ? 'es' : 'en'
+  }
+  const requested = new URLSearchParams(location.search).get('lang')
+  let chosen = valid(requested) ? requested : read('localStorage', choiceKey)
+  if (!valid(chosen)) chosen = null
+  const [stamp, last] = (read('sessionStorage', visitKey) || '').split('/')
+  const recent = valid(last) && Date.now() - Number(stamp) < 5 * 60000
+  const api = window.srLang = {
+    code: chosen || (recent ? last : localLanguage()),
+    get english() { return this.code === 'en' },
+    select(code) {
+      if (!valid(code)) return
+      chosen = code
+      write('localStorage', choiceKey, code)
+      if (valid(requested) && isWeb) {
+        const url = new URL(location.href)
+        url.searchParams.delete('lang')
+        history.replaceState(null, '', url)
+      }
+      apply(code)
+    },
+    table(values, english) {
+      const initial = Object.keys(english).map(key => [key, values[key]])
+      this.bind(code => {
+        for (const [key, original] of initial) values[key] = code === 'en' ? english[key] : original
+      })
+      return values
+    },
+    bind(fn) { listeners.add(fn); fn(this.code) }
+  }
+  const listeners = new Set()
+  function apply(code) {
+    api.code = document.documentElement.lang = code
+    for (const fn of listeners) fn(code)
+  }
+  apply(api.code)
+  async function resolve() {
+    if (chosen || recent || !isWeb || navigator.onLine === false) return
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), 2000)
+    try {
+      const response = await fetch('https://surviverat-locale.vercel.app/language', {
+        signal: controller.signal, credentials:'omit', referrerPolicy:'no-referrer', cache:'no-store'
+      })
+      if (!response.ok) return
+      const code = (await response.text()).trim()
+      if (!valid(code) || chosen) return
+      write('sessionStorage', visitKey, Date.now()+'/'+code)
+      apply(code)
+    } catch {} finally { clearTimeout(timer) }
+  }
+  api.ready = resolve()
+  // Reload the preference when the browser restores the home page from memory.
+  addEventListener('pageshow', e => {
+    if (e.persisted && document.querySelector('.play')) {
+      const code = read('localStorage', choiceKey)
+      if (valid(code)) { chosen = code; apply(code) }
+    }
+  })
+})()
+
+</script>
 <link rel="icon" href="data:,">
-<link rel="preload" as="script" href="assets/c0e9f1eac2fe-ciudad.js">
+<link rel="preload" as="script" href="assets/71774ba2d8a3-ciudad.js">
 <link rel="preload" as="fetch" crossorigin href="assets/1d87ead833f7-base_body_anim.glb.bin">
 <link rel="preload" as="fetch" crossorigin href="assets/2d1cfaa53cb4-prop_street_rat.glb.bin">
 <style>
@@ -286,7 +373,7 @@ kbd{font:760 .85rem Manrope;color:var(--ivory);padding:.18rem .49rem;background:
 @media(max-width:730px){#hud.lesson #guidance{left:50%;max-width:88%;bottom:12%}#hud.lesson{--family-display:none;--solo-display:block}#hud.quiet:not(.details) #mission{max-width:51%}}
 </style></head>
 <body>
-<div id="cover"><div>Survival Rat</div><span></span><small id="loading">Preparando la ciudad</small></div>
+<div id="cover"><div>SurviveRat</div><span></span><small id="loading">Preparando la ciudad</small></div>
 <div id="menu" hidden></div>
 <div id="hud" hidden>
 <div id="readout"><div id="timer"></div><div id="stock"></div><div id="watchMeter" hidden></div><div id="kit"></div><aside id="lineInfo" hidden><strong></strong><span></span><i></i></aside></div>
@@ -305,7 +392,16 @@ kbd{font:760 .85rem Manrope;color:var(--ivory);padding:.18rem .49rem;background:
 </div>
 <div id="reel" hidden><div id="location"></div><div id="line"></div><span id="skipFilm">Espacio · Omitir</span></div>
 <div id="shade"></div><div id="blackout"></div><div id="note" role="status"></div>
-<pre hidden id="licenses">Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni) BodoniModa-Italic[opsz,wght].ttf: Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni)
+<script>
+srLang.bind(lang=>{
+  const en=lang==='en'
+  document.getElementById('skipFilm').textContent=en?'Space · Skip':'Espacio · Omitir'
+  document.getElementById('smell').title=en?'Hold Q or the right mouse button':'Mantené Q o el botón derecho del mouse'
+  document.getElementById('mapLabel').textContent=en?'Map':'Mapa'
+  document.getElementById('smellHint').textContent=en?'Smell':'Oler'
+  document.getElementById('loading').textContent=en?'Preparing the city':'Preparando la ciudad'
+})
+</script><pre hidden id="licenses">Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni) BodoniModa-Italic[opsz,wght].ttf: Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
@@ -467,6 +563,9 @@ Los modelos base estáticos de Bruno y Miel proceden de Mint. Ambos están publi
 El ajuste de proporciones, los esqueletos, los pesos, las capas de pelaje, las poses y el movimiento se calculan en el motor. Los dos archivos se incluyen en el juego local.
 
 
+SurviveRat · Voces en español generadas localmente con Kokoro ONNX 1.0 int8, ef_dora, em_alex y em_santa. Spanish dialogue recorded locally with Kokoro ONNX 1.0 int8.
+
+
 Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -588,5 +687,5 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
-</pre><script src="assets/c0e9f1eac2fe-ciudad.js" defer></script>
+</pre><script src="assets/71774ba2d8a3-ciudad.js" defer></script>
 </body></html>
