@@ -205,7 +205,7 @@ dialog button{float:right;font-size:1.8rem;line-height:1;width:36px;height:36px}
  .note{font-size:.81rem;margin-top:.95rem}footer{font-size:.75rem;flex-wrap:wrap}
  dialog{padding:1.35rem}nav .size{display:none}nav a:not(.play){justify-content:space-between;padding-inline:clamp(7px,3vw,18px)}
 }
-@media(pointer:coarse) and (hover:none){.mobile{display:block;color:var(--gold);font-size:.88rem;margin-bottom:1rem}.controls{display:none}footer{justify-content:flex-end}}
+@media(pointer:coarse){.mobile{display:block;color:var(--gold);font-size:.88rem;margin-bottom:1rem}.controls,.keyboard,nav a[href*="releases/"]{display:none}footer{justify-content:flex-end}}
 @media(max-width:360px){.location svg{display:none}nav a{gap:.4rem}nav a small{font-size:.63rem}nav a svg:last-child{width:12px}}
 @media(prefers-reduced-motion:reduce){nav a{transition:none}nav a:hover{transform:none}}
 </style>
@@ -221,7 +221,7 @@ dialog button{float:right;font-size:1.8rem;line-height:1;width:36px;height:36px}
 <main>
 <h1>Survive<em>Rat</em></h1>
 <p class="intro"><span lang="es">Sos una rata en Manhattan. Salí a buscar pizza, esquivá a los gatos y volvé con la cena para tus crías.</span><span lang="en">You’re a rat in Manhattan. Hunt for pizza, dodge the cats and bring dinner home to your pups.</span></p>
-<p class="mobile"><span lang="es">Para jugar, abrí www.surviverat.com en una computadora con teclado y mouse.</span><span lang="en">To play, open www.surviverat.com on a computer with a keyboard and mouse.</span></p>
+<p class="mobile"><span lang="es">Movete con el joystick y deslizá para mirar. Girá el celular para ver más de la ciudad.</span><span lang="en">Move with the stick and swipe to look. Turn your phone sideways for a wider view.</span></p>
 <nav aria-label="Jugar o descargar">
 <a class="play" href="jugar.html"><svg width="18" height="21" viewBox="0 0 18 21" aria-hidden="true"><path d="M1 3Q1 0 4 1.4L16 9Q18 10.5 16 12L4 19.6Q1 21 1 18Z"/></svg><span lang="es">Jugar en la web</span><span lang="en">Play in browser</span></a>
 <a class="friends" href="amigos.html">
@@ -250,17 +250,19 @@ dialog button{float:right;font-size:1.8rem;line-height:1;width:36px;height:36px}
 <form method="dialog"><button aria-label="Cerrar">×</button></form>
 <h2 id="help-title"><span lang="es">Cómo jugar</span><span lang="en">How to play</span></h2>
 <div lang="es">
-<p>En una computadora con WebGL 2, elegí <strong>Jugar en la web</strong> y después <strong>Primera salida</strong>. La primera carga puede tardar un poco.</p>
+<p>En un navegador con WebGL 2, elegí <strong>Jugar en la web</strong> y después <strong>Primera salida</strong>. La primera carga puede tardar un poco.</p>
 <p>Para una ronda de 2 a 4 personas, elegí <strong>Jugar con amigos</strong>. Poné tu apodo, creá una sala y compartí el enlace por privado. Cuando estén todos, pulsá <strong>Empezar ronda</strong>. Las salas son temporales y funcionan en la web.</p>
-<p>Movete con <strong>WASD</strong> y mirá con el mouse. Usá <strong>Espacio</strong> para saltar, <strong>E</strong> para interactuar, <strong>Q</strong> para seguir olores y <strong>P</strong> para pausar.</p>
+<p class="mobile">Mové el joystick izquierdo hasta el borde para correr. Deslizá para mirar y tocá <strong>Saltar</strong> junto al caño para trepar. Mantené <strong>Oler</strong> para ver el camino y tocá <strong>Usar</strong> para interactuar. Con Ⅱ pausás la partida individual.</p>
+<p class="keyboard">Movete con <strong>WASD</strong> y mirá con el mouse. Usá <strong>Espacio</strong> para saltar, <strong>E</strong> para interactuar, <strong>Q</strong> para seguir olores y <strong>P</strong> para pausar.</p>
 <p>Para cambiar de equipo, exportá tu partida de supervivencia desde <strong>Mi partida</strong> e importala en el otro equipo.</p>
 <p><strong>Descargas de prueba.</strong> Descomprimí el ZIP completo y abrí SurviveRat. Windows x64 no tiene firma de editor. La app para Mac requiere Apple Silicon y macOS 13 o posterior. Tiene firma local y está sin notarizar.</p>
 <p>Si el sistema bloquea la app o tenés una Mac Intel, podés <a href="https://github.com/ianesquenazi-star/surviverat/releases/download/v0.8.1/SurviveRat-HTML.zip">descargar el HTML sin conexión (45 MB)</a>. Descomprimilo y abrilo en el navegador.</p>
 </div>
 <div lang="en">
-<p>On a computer with WebGL 2, select <strong>Play in browser</strong>, then <strong>First outing</strong>. The first load may take a moment.</p>
+<p>In a WebGL 2 browser, select <strong>Play in browser</strong>, then <strong>First outing</strong>. The first load may take a moment.</p>
 <p>For 2–4 players, choose <strong>Play with friends</strong>. Enter a nickname, create a room and share the link privately. Once everyone joins, select <strong>Start round</strong>. Rooms are temporary and available in the browser.</p>
-<p>Move with <strong>WASD</strong> and look around with your mouse. Press <strong>Space</strong> to jump, <strong>E</strong> to interact, <strong>Q</strong> to follow scents and <strong>P</strong> to pause.</p>
+<p class="mobile">Push the left stick to the edge to sprint. Swipe to look and tap <strong>Jump</strong> next to the pipe to climb. Hold <strong>Smell</strong> to see the trail and tap <strong>Use</strong> to interact. Tap Ⅱ to pause solo play.</p>
+<p class="keyboard">Move with <strong>WASD</strong> and look around with your mouse. Press <strong>Space</strong> to jump, <strong>E</strong> to interact, <strong>Q</strong> to follow scents and <strong>P</strong> to pause.</p>
 <p>To switch devices, choose <strong>Export or import save</strong> from the main menu. Download your survival save and import it on your other device.</p>
 <p><strong>Alpha downloads.</strong> Extract the entire ZIP and open SurviveRat. The Windows x64 app is unsigned. The Mac app requires Apple Silicon and macOS 13 or later. It is locally signed and has not been notarized.</p>
 <p>If your computer blocks the app or you have an Intel Mac, <a href="https://github.com/ianesquenazi-star/surviverat/releases/download/v0.8.1/SurviveRat-HTML.zip">download the offline HTML version (45 MB)</a>. Extract the ZIP and open the file in your browser.</p>
