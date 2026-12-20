@@ -1,0 +1,12 @@
+# SurviveRat
+
+> SurviveRat is a free survival adventure game. You are a rat in Manhattan: find food for your pups, avoid the cats and keep your family safe. Play it free in a web browser, with no account, or download it for Windows and Mac.
+
+- Price: free (no account needed to play in the browser).
+- Platforms: web browser with WebGL 2 (desktop recommended), Windows x64, and macOS 13 or later on Apple Silicon.
+- Players: single player, or private rooms for 2 to 4 friends in the browser.
+- Languages: English and Spanish.
+
+## Pages
+
+- [Home](https://www.surviverat.com/): what the game is, how to play in the browser and the desktop downloads.
